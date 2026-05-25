@@ -1,18 +1,18 @@
 from typing import Callable
 
-from research_agent.tools import wikipedia
+from research_agent.tools import web, wikipedia
 
 # Passed verbatim to messages.create(tools=...) — the model reads these to decide
 # which tool to call and with what arguments.
 TOOL_SCHEMAS: list[dict] = [
     *wikipedia.SCHEMAS,
-    # Phase 3: *web.SCHEMAS,
+    *web.SCHEMAS,
 ]
 
 # Maps tool name → Python function. Built from each tool module's FUNCTIONS dict.
 TOOL_FUNCTIONS: dict[str, Callable[..., str]] = {
     **wikipedia.FUNCTIONS,
-    # Phase 3: **web.FUNCTIONS,
+    **web.FUNCTIONS,
 }
 
 

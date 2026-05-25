@@ -31,6 +31,14 @@ cp .env.example .env
 research "What was the original purpose of the Eiffel Tower?"
 research "Who wrote the Linux kernel?"
 research "What is recursion?"       # answered from memory — no tool calls
+
+# Suppress the tool-call trace, print only the answer
+research --quiet "Who built the Sagrada Família?"
+research -q "Who built the Sagrada Família?"
+
+# Override the model for a single query
+research --model claude-opus-4-7 "Explain the CAP theorem"
+research -m claude-haiku-4-5-20251001 "What is a linked list?"
 ```
 
 ## Project structure
